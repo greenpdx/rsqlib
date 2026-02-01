@@ -57,7 +57,7 @@ impl Processor for DropnaProcessor {
         let valid_rows: Vec<usize> = mask
             .iter()
             .enumerate()
-            .filter(|(_, &m)| m)
+            .filter(|&(_, m)| *m)
             .map(|(i, _)| i)
             .collect();
 
@@ -449,7 +449,7 @@ impl Processor for CSRankProcessor {
             let mut indexed: Vec<(usize, f64)> = col
                 .iter()
                 .enumerate()
-                .filter(|(_, &v)| !v.is_nan())
+                .filter(|&(_, v)| !v.is_nan())
                 .map(|(i, &v)| (i, v))
                 .collect();
 

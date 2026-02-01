@@ -152,7 +152,7 @@ impl Dataset {
         let indices: Vec<usize> = mask
             .iter()
             .enumerate()
-            .filter(|(_, &m)| m)
+            .filter(|&(_, m)| *m)
             .map(|(i, _)| i)
             .collect();
 
