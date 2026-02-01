@@ -1,0 +1,24 @@
+[package]
+name = "qlib-expr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Expression DSL parser and evaluator for qlib alpha expressions"
+
+[dependencies]
+qlib-core.workspace = true
+qlib-data.workspace = true
+
+polars.workspace = true
+ndarray.workspace = true
+pest.workspace = true
+pest_derive.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+ordered-float.workspace = true
+indexmap.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+approx.workspace = true
+tempfile.workspace = true

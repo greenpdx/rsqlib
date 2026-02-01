@@ -1,0 +1,81 @@
+// Qlib Expression Grammar
+
+// Entry point
+expression = { SOI ~ expr ~ EOI }
+
+expr = { or_expr }
+
+// Logical OR (lowest precedence)
+or_expr = { and_expr ~ (or_op ~ and_expr)* }
+or_op = { "||" | "or" }
+
+// Logical AND
+and_expr = { comparison ~ (and_op ~ comparison)* }
+and_op = { "&&" | "and" }
+
+// Comparison operators
+comparison = { additive ~ (comparison_op ~ additive)? }
+comparison_op = { "<=" | ">=" | "==" | "!=" | "<" | ">" }
+
+// Addition and subtraction
+additive = { multiplicative ~ (additive_op ~ multiplicative)* }
+additive_op = { "+" | "-" }
+
+// Multiplication, division, modulo
+multiplicative = { power ~ (multiplicative_op ~ power)* }
+multiplicative_op = { "*" | "/" | "%" }
+
+// Power (right associative)
+power = { unary ~ (power_op ~ power)? }
+power_op = { "^" | "**" }
+
+// Unary operators
+unary = { unary_op? ~ primary }
+unary_op = { "-" | "!" | "not" }
+
+// Primary expressions
+primary = {
+    conditional
+    | function_call
+    | field
+    | number
+    | boolean
+    | "(" ~ expr ~ ")"
+}
+
+// Conditional (ternary or If function)
+conditional = {
+    "If" ~ "(" ~ expr ~ "," ~ expr ~ "," ~ expr ~ ")"
+    | "if" ~ expr ~ "then" ~ expr ~ "else" ~ expr
+}
+
+// Function call
+function_call = {
+    identifier ~ "(" ~ (expr ~ ("," ~ expr)*)? ~ ")"
+}
+
+// Field reference ($close, $volume, etc.)
+field = @{ "$" ~ identifier }
+
+// Identifiers
+identifier = @{ (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_")* }
+
+// Numbers
+number = @{
+    "-"? ~ (
+        float_scientific
+        | float_decimal
+        | integer
+    )
+}
+
+float_scientific = @{ (float_decimal | integer) ~ ("e" | "E") ~ ("+" | "-")? ~ ASCII_DIGIT+ }
+float_decimal = @{ ASCII_DIGIT+ ~ "." ~ ASCII_DIGIT* | "." ~ ASCII_DIGIT+ }
+integer = @{ ASCII_DIGIT+ }
+
+// Booleans
+boolean = { "true" | "false" | "True" | "False" }
+
+// Whitespace handling
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
+COMMENT = _{ "#" ~ (!"\n" ~ ANY)* }

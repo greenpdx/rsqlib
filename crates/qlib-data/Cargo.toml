@@ -1,0 +1,28 @@
+[package]
+name = "qlib-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Data layer for qlib - storage, calendars, instruments, and feature providers"
+
+[dependencies]
+qlib-core.workspace = true
+
+polars.workspace = true
+ndarray.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+moka.workspace = true
+parking_lot.workspace = true
+byteorder.workspace = true
+memmap2.workspace = true
+indexmap.workspace = true
+tracing.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+approx.workspace = true

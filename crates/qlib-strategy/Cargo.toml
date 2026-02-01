@@ -1,0 +1,25 @@
+[package]
+name = "qlib-strategy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Strategy framework for qlib - trading strategies and signal generation"
+
+[dependencies]
+qlib-core.workspace = true
+qlib-data.workspace = true
+qlib-model.workspace = true
+
+chrono.workspace = true
+rust_decimal.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+indexmap.workspace = true
+tracing.workspace = true
+ordered-float.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+approx.workspace = true
+ndarray.workspace = true
